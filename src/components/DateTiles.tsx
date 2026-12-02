@@ -14,7 +14,7 @@ export default function DateTiles({ upcoming }: DateTilesProps) {
         return (
           <div
             key={m.id}
-            className="min-w-[88px] flex-1 rounded-2xl border border-cyan-200/10 bg-[#06293d]/60 p-3 backdrop-blur-md"
+            className="min-w-[88px] flex-1 rounded-2xl border border-pink-500/45 bg-[#06293d]/60 p-3 backdrop-blur-md"
           >
             <div className="flex items-center gap-1.5 text-[10px] tracking-widest text-slate-300">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />

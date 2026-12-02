@@ -14,7 +14,7 @@ const GRID = 'grid grid-cols-[90px_1fr_110px_110px_110px] items-center gap-3 px-
 
 export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-cyan-200/10 bg-[#06293d]/60 backdrop-blur-md">
+    <div className="overflow-hidden rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
       {/* Column headings */}
       <div className={`${GRID} py-3 text-[10px] uppercase tracking-wider text-slate-400`}>
         <span>Date</span>
@@ -35,7 +35,7 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
           .toUpperCase()
 
         return (
-          <div key={m.id} className={`${GRID} py-4 odd:bg-white/[0.02]`}>
+          <div key={m.id} className={`${GRID} py-4  odd:bg-white/[0.02]`}>
             <span className="text-xs tracking-wider text-slate-400">{date}</span>
 
             <div>

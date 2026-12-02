@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { meetings } from './mockData'
+import { useState, useEffect } from 'react'
+import { fetchMeetings } from './api'
+//import { meetings } from './mockData'
 import bgImg from './assets/background.png'
 import Header from './components/Header'
 import CommitteeChips from './components/CommitteeChips'
@@ -8,9 +9,10 @@ import ProgressTable, { type TickField } from './components/ProgressTable'
 
 export default function App() {
 
-  const [items, setItems] = useState(meetings)
+  // const [items, setItems] = useState(meetings)
   const [selected, setSelected] = useState<string | null>(null)
-
+  const [items, setItems] = useState<Meeting[]>([])
+  const [error, setError] = useState<string | null>(null)
 
   const committees = [...new Set(items.map((m) => m.committee))]
   const visible = selected ? items.filter((m) => m.committee === selected) : items
@@ -18,7 +20,7 @@ export default function App() {
 
   const upcoming = visible
     .filter((m) => new Date(m.date) > now)
-    .sort((a, b) => a.date.localeCompare(b.date)) // soonest first
+    .sort((a, b) => a.date.localeCompare(b.date)) 
 
   const inProgress = visible
     .filter(
@@ -26,12 +28,23 @@ export default function App() {
         new Date(m.date) <= now &&
         !(m.completed && m.draftMinutes && m.finalMinutes) // still something to tick
     )
-    .sort((a, b) => b.date.localeCompare(a.date)) // newest first
+    .sort((a, b) => b.date.localeCompare(a.date)) 
 
 
   function toggle(id: number, field: TickField) {
     setItems((prev) => prev.map((m) => (m.id === id ? { ...m, [field]: !m[field] } : m)))
   }
+
+  useEffect(() => {
+    const load = () =>
+      fetchMeetings()
+        .then((data) => { setItems(data); setError(null) })
+        .catch(() => setError("Couldn't refresh"))
+  
+    load()                                   
+    const timer = setInterval(load, 60_000) 
+    return () => clearInterval(timer)     
+  }, [])
 
   return (
     
