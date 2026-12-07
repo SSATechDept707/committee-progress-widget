@@ -1,4 +1,4 @@
-import type { Meeting } from '../mockData'
+import type { Meeting } from '../dataType'
 
 type HeaderProps = {
   upcoming: Meeting[]

@@ -1,4 +1,4 @@
-import { committeeColors, type Meeting } from '../mockData'
+import { committeeColors, type Meeting } from '../dataType'
 import Tick from './Tick'
 
 // The three columns that can be ticked

@@ -1,4 +1,4 @@
-import { committeeColors } from '../mockData'
+import { committeeColors } from '../dataType'
 
 type CommitteeChipsProps = {
   committees: string[]
@@ -21,7 +21,7 @@ export default function CommitteeChips({ committees, selected, onSelect }: Commi
       </div>
 
       <div className="grid grid-cols-4 gap-2">
-        {committees.map((name) => {
+        {committees.filter((name) =>  name && name.trim() !== "").map((name) => {
           const active = selected === name
           return (
             <button

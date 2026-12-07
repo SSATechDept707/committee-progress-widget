@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
-import { fetchMeetings } from './api'
-//import { meetings } from './mockData'
+import { updateMeetingProgress, fetchMeetings } from './api'
 import bgImg from './assets/background.png'
 import Header from './components/Header'
 import CommitteeChips from './components/CommitteeChips'
@@ -31,9 +30,37 @@ export default function App() {
     .sort((a, b) => b.date.localeCompare(a.date)) 
 
 
-  function toggle(id: number, field: TickField) {
-    setItems((prev) => prev.map((m) => (m.id === id ? { ...m, [field]: !m[field] } : m)))
+    async function toggle(id: number, field: TickField) {
+      const meeting = items.find((m) => m.id === id);
+      if (!meeting) return;
+  
+      const updatedMeeting = {
+          ...meeting,
+          [field]: !meeting[field]
+      };
+  
+      setItems((prev) =>
+          prev.map((m) => m.id === id ? updatedMeeting : m)
+      );
+  
+      // ADD THIS: Prepare and inspect the payload
+      const payload = {
+          id: meeting.id,
+          completed: String(updatedMeeting.completed),
+          draftMinutes: String(updatedMeeting.draftMinutes),
+          finalMinutes: String(updatedMeeting.finalMinutes)
+      };
+  
+      console.log("POST payload:", payload);
+  
+      try {
+          await updateMeetingProgress(payload);
+      } catch (error) {
+          console.error('Failed to update:', error);
+          setError('Failed to save progress');
+      }
   }
+
 
   useEffect(() => {
     const load = () =>

@@ -1,4 +1,4 @@
-import { committeeColors, type Meeting } from '../mockData'
+import { committeeColors, type Meeting } from '../dataType'
 
 type DateTilesProps = {
   upcoming: Meeting[]
