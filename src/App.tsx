@@ -83,7 +83,7 @@ export default function App() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"
       />
 
-      <div className="relative z-10 h-full overflow-y-auto p-6">
+      <div className="relative z-10 h-full overflow-y-auto p-6 pr-3 themed-scroll">
         <Header upcoming={upcoming} />
         <CommitteeChips committees={committees} selected={selected} onSelect={setSelected} />
         <DateTiles upcoming={upcoming} />

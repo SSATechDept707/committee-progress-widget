@@ -14,7 +14,7 @@ const GRID = 'grid grid-cols-[90px_1fr_110px_110px_110px] items-center gap-3 px-
 
 export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
+    <div className="scrollbar-none overflow-hidden rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
       {/* Column headings */}
       <div className={`${GRID} py-3 text-[10px] uppercase tracking-wider text-slate-400`}>
         <span>Date</span>
