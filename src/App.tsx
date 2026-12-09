@@ -11,7 +11,7 @@ export default function App() {
 
   // const [items, setItems] = useState(meetings)
   const [selected, setSelected] = useState<string | null>(null)
-  const [items, setItems] = useState<Meetings[]>([])
+  const [items, setItems] = useState<Meeting[]>([])
   const [error, setError] = useState<string | null>(null)
 
   const committees = [...new Set(items.map((m) => m.committee))]
