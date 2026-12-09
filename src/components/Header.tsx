@@ -16,7 +16,7 @@ export default function Header({ upcoming }: HeaderProps) {
 
   return (
     <header className="mb-6 [-webkit-app-region:drag]">
-      <h2 className="text-fuchsia-500 font-semibold">Committee Progress Tracker</h2>
+      <h2 className="text-fuchsia-600 font-semibold">Committee Progress Tracker</h2>
 
       <div className="mt-6 flex items-baseline justify-between">
         <h4 className="font-semibold">

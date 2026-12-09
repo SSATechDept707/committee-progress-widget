@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { updateMeetingProgress, fetchMeetings } from './api'
 import type { Meeting } from './dataType'
 import bgImg from './assets/background.png'
@@ -15,7 +15,9 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null)
   const [items, setItems] = useState<Meeting[]>([])
   const [error, setError] = useState<string | null>(null)
-
+  const [pendingUndo, setPendingUndo] = useState<Record<number, boolean>>({})
+  const pendingMeetings = useRef<Map<number, Meeting>>(new Map())
+  const undoTimer = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
   const committees = [...new Set(items.map((m) => m.committee))]
   const visible = selected ? items.filter((m) => m.committee === selected) : items
   const now = new Date()
@@ -34,48 +36,133 @@ export default function App() {
 
 
   async function toggle(id: number, field: TickField) {
-    const meeting = items.find((m) => m.id === id);
-    if (!meeting) return;
+    const meeting = items.find((m) => m.id === id)
+    if (!meeting) return
+
+
+    if (field === 'finalMinutes' && pendingUndo[id]) {
+      const timer = undoTimers.current.get(id)
+    
+      if (timer) clearTimeout(timer)
+    
+      pendingMeetings.current.delete(id)
+      undoTimers.current.delete(id)
+
+      setPendingUndo((prev) => {
+        const next = { ...prev }
+        delete next[id]
+        return next
+      })
+
+      const reverted = { ...meeting, finalMinutes: false }
+
+      setItems((prev) =>
+        prev.map((m) => m.id === id ? reverted : m)
+      )
+
+      return
+    }
 
     const updatedMeeting = {
       ...meeting,
       [field]: !meeting[field]
-    };
+    }
 
     setItems((prev) =>
       prev.map((m) => m.id === id ? updatedMeeting : m)
-    );
+    )
 
-    // ADD THIS: Prepare and inspect the payload
+
+    if (field === 'finalMinutes' && updatedMeeting.finalMinutes) {
+      pendingMeetings.current.set(id, updatedMeeting)
+    
+      setPendingUndo((prev) => ({ ...prev, [id]: true }))
+    
+      const timer = setTimeout(async () => {
+        undoTimers.current.delete(id)
+        pendingMeetings.current.delete(id)
+    
+        setPendingUndo((prev) => {
+          const next = { ...prev }
+          delete next[id]
+          return next
+        })
+    
+        await saveMeeting(updatedMeeting)
+    
+      }, 60 * 60 * 1000)
+    
+      undoTimers.current.set(id, timer)
+    
+      return
+    }
+
+    // All other changes save immediately.
+    await saveMeeting(updatedMeeting)
+  }
+
+  function undoFinalMinutes(id: number) {
+    const timer = undoTimers.current.get(id)
+  
+    if (timer) clearTimeout(timer)
+  
+    undoTimers.current.delete(id)
+    pendingMeetings.current.delete(id)
+  
+    setPendingUndo((prev) => {
+      const next = { ...prev }
+      delete next[id]
+      return next
+    })
+  
+    setItems((prev) =>
+      prev.map((m) =>
+        m.id === id
+          ? { ...m, finalMinutes: false }
+          : m
+      )
+    )
+  }
+
+  async function saveMeeting(meeting: Meeting) {
     const payload = {
       id: meeting.id,
-      completed: String(updatedMeeting.completed),
-      draftMinutes: String(updatedMeeting.draftMinutes),
-      finalMinutes: String(updatedMeeting.finalMinutes)
-    };
-
-    console.log("POST payload:", payload);
+      completed: String(meeting.completed),
+      draftMinutes: String(meeting.draftMinutes),
+      finalMinutes: String(meeting.finalMinutes)
+    }
 
     try {
-      await updateMeetingProgress(payload);
+      await updateMeetingProgress(payload)
     } catch (error) {
-      console.error('Failed to update:', error);
-      setError('Failed to save progress');
+      console.error('Failed to update:', error)
+      setError('Failed to save progress')
     }
   }
 
-
   useEffect(() => {
     const load = () =>
-      fetchMeetings()
-        .then((data) => { setItems(data); setError(null) })
-        .catch(() => setError("Couldn't refresh"))
+    fetchMeetings()
+    .then((data) => {
+      setItems(
+        data.map((m) =>
+          pendingMeetings.current.get(m.id) ?? m
+        )
+      )
+      setError(null)
+    })
+    .catch(() => setError("Couldn't refresh"))
 
     load()
     const timer = setInterval(load, 60_000)
     return () => clearInterval(timer)
   }, [])
-
+  useEffect(() => {
+    return () => {
+      undoTimers.current.forEach((timer) => clearTimeout(timer))
+      undoTimers.current.clear()
+    }
+  }, [])
 
   useEffect(() => {
     isEnabled().then((enabled) => {
@@ -95,18 +182,18 @@ export default function App() {
       />
 
       <div className="relative z-10 h-full overflow-y-auto p-6 pr-3 themed-scroll">
-      <div className="flex h-8 w-full items-center justify-between">
+        <div className="flex h-8 w-full items-center justify-between">
 
 
-<div
-  data-tauri-drag-region
-  className="h-full flex-1 cursor-move"
-/>
+          <div
+            data-tauri-drag-region
+            className="h-full flex-1 cursor-move"
+          />
 
 
-<WindowControls />
+          <WindowControls />
 
-</div>
+        </div>
         {error && (
           <p className="mb-3 text-sm text-red-400">
             {error}
@@ -122,7 +209,12 @@ export default function App() {
             {String(inProgress.length).padStart(2, '0')}
           </span>
         </h4>
-        <ProgressTable rows={inProgress} onToggle={toggle} />
+        <ProgressTable
+  rows={inProgress}
+  onToggle={toggle}
+  pendingUndo={pendingUndo}
+  onUndo={undoFinalMinutes}
+/>
       </div>
 
     </div>

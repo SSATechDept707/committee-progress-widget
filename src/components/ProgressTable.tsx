@@ -1,5 +1,6 @@
 import { committeeColors, type Meeting } from '../dataType'
 import Tick from './Tick'
+import { Undo2 } from 'lucide-react'
 
 // The three columns that can be ticked
 export type TickField = 'completed' | 'draftMinutes' | 'finalMinutes'
@@ -7,12 +8,17 @@ export type TickField = 'completed' | 'draftMinutes' | 'finalMinutes'
 type ProgressTableProps = {
   rows: Meeting[]
   onToggle: (id: number, field: TickField) => void
+  pendingUndo: Record<number, boolean>
+  onUndo: (id: number) => void
 }
- 
+
 // One shared column layout so the header and every row line up
 const GRID = 'grid grid-cols-[50px_minmax(0,1fr)_45px_45px_45px] items-center gap-1 px-2'
 
-export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
+export default function ProgressTable({ rows,
+  onToggle,
+  pendingUndo,
+  onUndo }: ProgressTableProps) {
   return (
     <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
       {/* Column headings */}
@@ -44,8 +50,8 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
                 {m.committee}
               </div>
               <div className="min-w-0 truncate text-sm" title={m.title}>
-  {m.title}
-</div>
+                {m.title}
+              </div>
             </div>
 
             <div className="flex justify-center">
@@ -58,12 +64,22 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
                 onChange={() => onToggle(m.id, 'draftMinutes')}
               />
             </div>
-            <div className="flex justify-center">
+            <div className="flex items-center justify-center gap-1">
               <Tick
                 checked={m.finalMinutes}
                 disabled={!m.completed}
                 onChange={() => onToggle(m.id, 'finalMinutes')}
               />
+
+              {pendingUndo[m.id] && (
+                <button
+                  onClick={() => onUndo(m.id)}
+                  title="Undo final minutes circulation"
+                  className="text-purple-300 hover:text-white transition-colors"
+                >
+                  <Undo2 size={16} />
+                </button>
+              )}
             </div>
           </div>
         )
