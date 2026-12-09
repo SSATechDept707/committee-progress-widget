@@ -7,7 +7,6 @@ import CommitteeChips from './components/CommitteeChips'
 import DateTiles from './components/DateTiles'
 import ProgressTable, { type TickField } from './components/ProgressTable'
 import WindowControls from './components/WindowControls'
-import { getCurrentWindow } from '@tauri-apps/api/window'
 
 export default function App() {
 
