@@ -63,7 +63,7 @@ export default function App() {
     }
   }
 
- 
+
   useEffect(() => {
     const load = () =>
       fetchMeetings()
@@ -86,8 +86,19 @@ export default function App() {
       />
 
       <div className="relative z-10 h-full overflow-y-auto p-6 pr-3 themed-scroll">
-        <div className="flex justify-end px-4 py-2">
+        <div className="flex h-12 w-full items-center justify-between">
+
+
+          <div
+            data-tauri-drag-region
+            className="flex h-full flex-1 cursor-move items-center px-3 text-sm text-slate-300"
+          >
+            Committee Progress
+          </div>
+
+
           <WindowControls />
+
         </div>
         {error && (
           <p className="mb-3 text-sm text-red-400">
