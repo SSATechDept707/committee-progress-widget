@@ -10,13 +10,13 @@ type ProgressTableProps = {
 }
 
 // One shared column layout so the header and every row line up
-const GRID = 'grid grid-cols-[90px_1fr_110px_110px_110px] items-center gap-3 px-5'
+const GRID = 'grid grid-cols-[65px_minmax(0,1fr)_65px_65px_65px] items-center gap-2 px-3'
 
 export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
   return (
-    <div className="scrollbar-none overflow-hidden rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
+    <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
       {/* Column headings */}
-      <div className={`${GRID} py-3 text-[10px] uppercase tracking-wider text-slate-400`}>
+      <div className={`${GRID} py-3 text-[9px] uppercase tracking-wide leading-tight text-slate-400`}>
         <span>Date</span>
         <span>Meeting</span>
         <span className="text-center">Completed</span>
@@ -38,12 +38,12 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
           <div key={m.id} className={`${GRID} py-4  odd:bg-white/[0.02]`}>
             <span className="text-xs tracking-wider text-slate-400">{date}</span>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[11px]" style={{ color }}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
                 {m.committee}
               </div>
-              <div className="text-sm">{m.title}</div>
+              <div className="text-sm break-words">{m.title}</div>
             </div>
 
             <div className="flex justify-center">

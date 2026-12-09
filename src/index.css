@@ -1,5 +1,14 @@
 @import "tailwindcss";
-
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+}
 /* Firefox + modern Chromium */
 .themed-scroll {
     scrollbar-width: thin;
