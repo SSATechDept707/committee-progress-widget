@@ -76,7 +76,7 @@ export default function App() {
 
   return (
     
-    <div className="relative h-screen w-[860px] overflow-hidden rounded-3xl bg-[#03132b] text-slate-100">
+<div className="relative h-screen w-full overflow-hidden rounded-3xl bg-[#03132b] text-slate-100">
    
       <img
         src={bgImg}
