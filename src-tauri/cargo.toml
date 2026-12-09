@@ -3,7 +3,7 @@
 name = "committee-progress-widget"
 version = "0.1.0"
 description = "Committee Progress Widget"
-authors = ["SSA"]
+authors = ["Alaina"]
 edition = "2021"
 
 [lib]
@@ -15,3 +15,4 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+tauri-plugin-autostart = "2"

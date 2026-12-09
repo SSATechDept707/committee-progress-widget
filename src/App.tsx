@@ -7,6 +7,7 @@ import CommitteeChips from './components/CommitteeChips'
 import DateTiles from './components/DateTiles'
 import ProgressTable, { type TickField } from './components/ProgressTable'
 import WindowControls from './components/WindowControls'
+import { enable, isEnabled } from '@tauri-apps/plugin-autostart'
 
 export default function App() {
 
@@ -75,6 +76,14 @@ export default function App() {
     return () => clearInterval(timer)
   }, [])
 
+
+  useEffect(() => {
+    isEnabled().then((enabled) => {
+      if (!enabled) {
+        enable()
+      }
+    })
+  }, [])
   return (
 
     <div className="relative h-screen w-full overflow-hidden rounded-3xl bg-[#03132b] text-slate-100">
