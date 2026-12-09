@@ -88,7 +88,7 @@ export default function App() {
 
       <div className="relative z-10 h-full overflow-y-auto p-6 pr-3 themed-scroll">
         <div className="flex h-8 w-full items-center justify-between">
-          <div
+          {/* <div
             onMouseDown={(e) => {
               if (e.button === 0) {
                 getCurrentWindow().startDragging()
@@ -96,7 +96,7 @@ export default function App() {
             }}
             className="flex h-full flex-1 cursor-move items-center px-3 text-sm text-slate-300"
           >
-          </div>
+          </div> */}
           <WindowControls />
         </div>
         {error && (
