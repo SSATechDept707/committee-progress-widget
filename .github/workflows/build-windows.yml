@@ -28,6 +28,9 @@ jobs:
 
       - name: Build Windows installer
         run: npm run tauri build
+         env:
+          VITE_GET_URL: ${{ secrets.VITE_GET_URL }}
+          VITE_POST_URL: ${{ secrets.VITE_POST_URL }}
 
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
