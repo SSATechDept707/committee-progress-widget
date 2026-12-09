@@ -63,7 +63,7 @@ export default function App() {
     }
   }
 
-
+ 
   useEffect(() => {
     const load = () =>
       fetchMeetings()

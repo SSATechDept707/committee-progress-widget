@@ -10,7 +10,7 @@
       "beforeBuildCommand": "npm run build",
       "frontendDist": "../dist"
     },
-    "app": {
+    "app": { 
       "windows": [
         {
           "label": "main",

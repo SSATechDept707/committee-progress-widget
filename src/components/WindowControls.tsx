@@ -8,7 +8,7 @@ export default function WindowControls() {
     return(
         <div
       className="flex items-center gap-2"
-      data-tauri-drag-region
+      data-tauri-drag-region 
     >
       <button
         onClick={() => appWindow.minimize()}
