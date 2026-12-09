@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { updateMeetingProgress, fetchMeetings } from './api'
 import bgImg from './assets/background.png'
-import Header from './components/Header'
+import Header from './components/Header' 
 import CommitteeChips from './components/CommitteeChips'
 import DateTiles from './components/DateTiles'
 import ProgressTable, { type TickField } from './components/ProgressTable'

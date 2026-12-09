@@ -14,7 +14,7 @@ export interface Meeting {
   //   d.setDate(d.getDate() + offset);
   //   d.setHours(hour, 0, 0, 0);
   //   return d.toISOString();
-  // };
+  // }; 
   
  
   export const committeeColors: Record<string, string> = {
