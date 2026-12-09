@@ -87,23 +87,18 @@ export default function App() {
       />
 
       <div className="relative z-10 h-full overflow-y-auto p-6 pr-3 themed-scroll">
-        <div  onMouseDown={(e) => {
-              if (e.button === 0) {
-                getCurrentWindow().startDragging()
-              }
-            }}
-            className="flex h-8 w-full items-center justify-between">
-          {/* <div
-            onMouseDown={(e) => {
-              if (e.button === 0) {
-                getCurrentWindow().startDragging()
-              }
-            }}
-            className="flex h-full flex-1 cursor-move items-center px-3 text-sm text-slate-300"
-          >
-          </div> */}
-          <WindowControls />
-        </div>
+      <div className="flex h-8 w-full items-center justify-between">
+
+
+<div
+  data-tauri-drag-region
+  className="h-full flex-1 cursor-move"
+/>
+
+
+<WindowControls />
+
+</div>
         {error && (
           <p className="mb-3 text-sm text-red-400">
             {error}
