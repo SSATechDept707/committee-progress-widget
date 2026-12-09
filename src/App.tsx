@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { updateMeetingProgress, fetchMeetings } from './api'
+import type { Meeting } from './dataType'
 import bgImg from './assets/background.png'
 import Header from './components/Header' 
 import CommitteeChips from './components/CommitteeChips'
@@ -10,7 +11,7 @@ export default function App() {
 
   // const [items, setItems] = useState(meetings)
   const [selected, setSelected] = useState<string | null>(null)
-  const [items, setItems] = useState<fetchMeetings[]>([])
+  const [items, setItems] = useState<Meetings[]>([])
   const [error, setError] = useState<string | null>(null)
 
   const committees = [...new Set(items.map((m) => m.committee))]
@@ -96,6 +97,11 @@ export default function App() {
         </h2>
         <ProgressTable rows={inProgress} onToggle={toggle} />
       </div>
+      {error && (
+  <p className="mb-3 text-sm text-red-400">
+    {error}
+  </p>
+)}
     </div>
   )
 }
