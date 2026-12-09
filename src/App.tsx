@@ -116,7 +116,7 @@ export default function App() {
         <CommitteeChips committees={committees} selected={selected} onSelect={setSelected} />
         <DateTiles upcoming={upcoming} />
 
-        <h4 className="mb-3 text-2xl font-semibold">
+        <h4 className="mb-3 font-semibold">
           In progress
           <span className="ml-2 text-xs font-normal text-slate-400">
             {String(inProgress.length).padStart(2, '0')}

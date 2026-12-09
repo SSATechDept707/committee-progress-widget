@@ -19,9 +19,9 @@ export default function Header({ upcoming }: HeaderProps) {
       <h2 className="font-semibold">Committee Progress Tracker</h2>
 
       <div className="mt-6 flex items-baseline justify-between">
-        <h6 className="font-semibold">
+        <h4 className="font-semibold">
           Upcoming Meetings
-        </h6>
+        </h4>
         <span className="text-xs tracking-widest text-slate-400">{month}</span>
       </div>
     </header>
