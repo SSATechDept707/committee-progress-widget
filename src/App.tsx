@@ -17,7 +17,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [pendingUndo, setPendingUndo] = useState<Record<number, boolean>>({})
   const pendingMeetings = useRef<Map<number, Meeting>>(new Map())
-  const undoTimer = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
+  const undoTimers = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
   const committees = [...new Set(items.map((m) => m.committee))]
   const visible = selected ? items.filter((m) => m.committee === selected) : items
   const now = new Date()

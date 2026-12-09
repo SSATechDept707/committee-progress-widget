@@ -8,7 +8,7 @@ export type TickField = 'completed' | 'draftMinutes' | 'finalMinutes'
 type ProgressTableProps = {
   rows: Meeting[]
   onToggle: (id: number, field: TickField) => void
-  pendingUndo: Record<number, boolean>
+  pendingUndo: Record<number, boolean> 
   onUndo: (id: number) => void
 }
 
