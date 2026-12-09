@@ -16,12 +16,12 @@ export default function Header({ upcoming }: HeaderProps) {
 
   return (
     <header className="mb-6 [-webkit-app-region:drag]">
-      <h1 className="text-3xl font-semibold">Committee Progress Tracker</h1>
+      <h2 className="text-3xl font-semibold">Committee Progress Tracker</h2>
 
       <div className="mt-6 flex items-baseline justify-between">
-        <h2 className="text-2xl font-semibold">
+        <h6 className="text-2xl font-semibold">
           Upcoming Meetings
-        </h2>
+        </h6>
         <span className="text-xs tracking-widest text-slate-400">{month}</span>
       </div>
     </header>

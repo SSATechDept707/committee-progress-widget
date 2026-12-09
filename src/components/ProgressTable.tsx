@@ -10,13 +10,13 @@ type ProgressTableProps = {
 }
  
 // One shared column layout so the header and every row line up
-const GRID = 'grid grid-cols-[65px_minmax(0,1fr)_65px_65px_65px] items-center gap-2 px-3'
+const GRID = 'grid grid-cols-[50px_minmax(0,1fr)_45px_45px_45px] items-center gap-1 px-2'
 
 export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
   return (
     <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-pink-500/45 bg-[#06293d]/60 backdrop-blur-md">
       {/* Column headings */}
-      <div className={`${GRID} py-3 text-[9px] uppercase tracking-wide leading-tight text-slate-400`}>
+      <div className={`${GRID} py-3 text-[8px] uppercase tracking-tight leading-tight text-slate-400`}>
         <span>Date</span>
         <span>Meeting</span>
         <span className="text-center">Completed</span>
@@ -43,7 +43,9 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
                 {m.committee}
               </div>
-              <div className="text-sm break-words">{m.title}</div>
+              <div className="min-w-0 truncate text-sm" title={m.title}>
+  {m.title}
+</div>
             </div>
 
             <div className="flex justify-center">

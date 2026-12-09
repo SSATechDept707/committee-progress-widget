@@ -8,7 +8,7 @@ type CommitteeChipsProps = {
 
 export default function CommitteeChips({ committees, selected, onSelect }: CommitteeChipsProps) {
   return (
-    <section className="mb-6">
+    <section className="w-3/5 mb-6">
       <div className="mb-2 flex items-center justify-between text-xs">
         <span className="tracking-widest text-slate-400">COMMITTEES</span>
         <button
@@ -29,7 +29,7 @@ export default function CommitteeChips({ committees, selected, onSelect }: Commi
               type="button"
               // clicking the active chip clears the filter, otherwise select it
               onClick={() => onSelect(active ? null : name)}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition [-webkit-app-region:no-drag] ${
+              className={`flex min-w-0 items-center gap-2 rounded-lg border px-2 py-2 text-xs transition [-webkit-app-region:no-drag] ${
                 active
                   ? 'border-cyan-300/60 bg-cyan-300/15'
                   : 'border-cyan-200/10 bg-[#06293d]/60 hover:border-cyan-200/30'
@@ -39,7 +39,9 @@ export default function CommitteeChips({ committees, selected, onSelect }: Commi
                 className="h-2 w-2 rounded-full"
                 style={{ background: committeeColors[name] }}
               />
-              {name}
+              <span className="min-w-0 truncate">
+  {name}
+</span>
             </button>
           )
         })}
