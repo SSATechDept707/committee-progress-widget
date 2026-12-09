@@ -8,7 +8,7 @@ type CommitteeChipsProps = {
 
 export default function CommitteeChips({ committees, selected, onSelect }: CommitteeChipsProps) {
   return (
-    <section className="w-3/5 mb-6">
+    <section className="mb-6">
       <div className="mb-2 flex items-center justify-between text-xs">
         <span className="tracking-widest text-slate-400">COMMITTEES</span>
         <button
