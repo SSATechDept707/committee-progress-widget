@@ -1,0 +1,42 @@
+
+name: Generate Tauri Signing Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-key:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate signing key
+        run: |
+          mkdir -p "$RUNNER_TEMP/tauri-keys"
+
+          npm run tauri signer generate -- \
+            --ci \
+            --password "$KEY_PASSWORD" \
+            --write-keys "$RUNNER_TEMP/tauri-keys/committee-widget.key"
+        env:
+          KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Upload signing keys
+        uses: actions/upload-artifact@v4
+        with:
+          name: committee-widget-signing-keys
+          path: |
+            ${{ runner.temp }}/tauri-keys/committee-widget.key
+            ${{ runner.temp }}/tauri-keys/committee-widget.key.pub
+          retention-days: 1
