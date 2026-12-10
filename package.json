@@ -16,6 +16,7 @@
     "@tauri-apps/plugin-autostart": "^2.7.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
     "lucide-react": "^1.89.0",
+    "nodemon": "^3.1.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
