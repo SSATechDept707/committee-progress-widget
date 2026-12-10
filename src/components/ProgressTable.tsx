@@ -64,16 +64,6 @@ export default function ProgressTable({ rows, onToggle }: ProgressTableProps) {
                 disabled={!m.completed}
                 onChange={() => onToggle(m.id, 'finalMinutes')}
               />
-
-              {pendingUndo[m.id] && (
-                <button
-                  onClick={() => onUndo(m.id)}
-                  title="Undo final minutes circulation"
-                  className="text-purple-300 hover:text-white transition-colors"
-                >
-                  <Undo2 size={16} />
-                </button>
-              )}
             </div>
           </div>
         )
