@@ -1,13 +1,14 @@
-name: Build Windows Desktop App
+
+name: Publish Windows App Release
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
-  build:
+  release:
+    permissions:
+      contents: write
+
     runs-on: windows-latest
 
     steps:
@@ -26,15 +27,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Windows installer
-        run: npm run tauri build
+      - name: Build and publish release
+        uses: tauri-apps/tauri-action@v1
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_GET_URL: ${{ secrets.VITE_GET_URL }}
           VITE_POST_URL: ${{ secrets.VITE_POST_URL }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-
-      - name: Upload Windows installer
+        with:
+          tagName: v__VERSION__
+          releaseName: Committee Progress Widget v__VERSION__
+          releaseBody: Latest version of Committee Progress Widget.
+          releaseDraft: false
+          prerelease: false
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+          
+       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: Committee-Progress-Widget-Windows
