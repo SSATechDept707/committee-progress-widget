@@ -9,7 +9,7 @@ import DateTiles from './components/DateTiles';
 import ProgressTable, { type TickField } from './components/ProgressTable';
 import WindowControls from './components/WindowControls';
 import { enable, isEnabled } from '@tauri-apps/plugin-autostart';
-import { checkForUpdates } from './checkUpdates'
+import { checkForUpdates } from './CheckUpdates'
 
 export default function App() {
 
