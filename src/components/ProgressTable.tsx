@@ -8,7 +8,7 @@ type ProgressTableProps = {
   rows: Meeting[]
   onToggle: (id: number, field: TickField) => void
 }
-
+ 
 // One shared column layout so the header and every row line up
 const GRID = 'grid grid-cols-[50px_minmax(0,1fr)_45px_45px_45px] items-center gap-1 px-2'
 

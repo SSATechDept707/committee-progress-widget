@@ -81,10 +81,9 @@ export default function App() {
     }
     await saveMeeting(updatedMeeting)
   }
-
-  function undoCompletion(id: number) {
+  function undoCompletion() {
     if (lastPendingId === null) return
-
+  
     const id = lastPendingId
     const pending = pendingUndo[id]
   
@@ -97,7 +96,7 @@ export default function App() {
     undoTimers.current.delete(id)
     pendingMeetings.current.delete(id)
   
-    // Revert only the checkbox that completed the row.
+    // Restore the meeting and untick the last checkbox.
     setItems((prev) =>
       prev.map((m) =>
         m.id === id
@@ -112,28 +111,9 @@ export default function App() {
       return next
     })
   
-    setLastPendingId(
-      [...pendingMeetings.current.keys()].at(-1) ?? null
-    )
-
-    if (timer) clearTimeout(timer)
-
-    undoTimers.current.delete(id)
-    pendingMeetings.current.delete(id)
-
-    setPendingUndo((prev) => {
-      const next = { ...prev }
-      delete next[id]
-      return next
-    })
-
-    setItems((prev) =>
-      prev.map((m) =>
-        m.id === id
-          ? { ...m, finalMinutes: false }
-          : m
-      )
-    )
+    const remaining = [...pendingMeetings.current.keys()]
+  
+    setLastPendingId(remaining[remaining.length - 1] ?? null)
   }
 
   async function saveMeeting(meeting: Meeting) {
