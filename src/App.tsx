@@ -9,6 +9,7 @@ import DateTiles from './components/DateTiles';
 import ProgressTable, { type TickField } from './components/ProgressTable';
 import WindowControls from './components/WindowControls';
 import { enable, isEnabled } from '@tauri-apps/plugin-autostart';
+import { checkForUpdates } from './checkUpdates'
 
 export default function App() {
 
@@ -195,6 +196,9 @@ export default function App() {
           </p>
         )}
         <Header upcoming={upcoming} />
+        <button onClick={checkForUpdates}>
+  Check for Updates
+</button>
         <CommitteeChips committees={committees} selected={selected} onSelect={setSelected} />
         <DateTiles upcoming={upcoming} />
 
